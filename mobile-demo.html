@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BazaarBook Mobile App MVP</title>
+<link rel="stylesheet" href="mobile-style.css" />
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="signals">5G  ▰▰  82%</span></div>
+
+  <section id="login" class="screen active login-screen">
+    <div class="brand-mark">B</div>
+    <h1>BazaarBook</h1>
+    <p>Smart digital khata for retailers, wholesalers and SMEs.</p>
+    <div class="glass-card">
+      <label>Business name</label>
+      <input id="shopName" value="Shahzaib Wholesale Store" placeholder="Shop name">
+      <label>Phone number</label>
+      <input value="0300-1234567" placeholder="Phone number">
+      <button onclick="go('home')">Continue as Shopkeeper</button>
+      <button class="outline light" onclick="go('customerPortal')">Preview Customer Portal</button>
+    </div>
+  </section>
+
+  <section id="home" class="screen">
+    <div class="appbar homebar">
+      <div><small>Good morning</small><h2 id="shopTitle">Shahzaib Wholesale Store</h2></div>
+      <button class="avatar" onclick="go('login')">SA</button>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-top"><span>Total Receivable</span><span class="pill">Live</span></div>
+      <h1 id="totalRecv">Rs 0</h1>
+      <div class="summary-footer"><span>3 reminders due today</span><span>+18% sales</span></div>
+    </div>
+
+    <div class="stats-row">
+      <div><b>24</b><span>Customers</span></div>
+      <div><b>156</b><span>Entries</span></div>
+      <div><b>7</b><span>Pending</span></div>
+    </div>
+
+    <div class="section-title"><h3>Quick Actions</h3></div>
+    <div class="quick-grid">
+      <button onclick="go('customers')"><span class="icon">C</span><b>Customers</b><small>Add / manage</small></button>
+      <button onclick="openTxn()"><span class="icon">+</span><b>Add Entry</b><small>Credit / debit</small></button>
+      <button onclick="go('ocr')"><span class="icon">O</span><b>Scan Bill</b><small>OCR extract</small></button>
+      <button onclick="go('insights')"><span class="icon">AI</span><b>AI Insights</b><small>Trends & alerts</small></button>
+    </div>
+
+    <div class="section-title"><h3>Recent Khata Entries</h3><button onclick="go('ledger')">View all</button></div>
+    <div id="recentList" class="list"></div>
+  </section>
+
+  <section id="customers" class="screen">
+    <div class="appbar"><button class="back" onclick="go('home')">‹</button><h2>Customers</h2><button class="mini" onclick="openCustomer()">+</button></div>
+    <div class="search-box">Search customer, phone or shop name</div>
+    <div id="customersList" class="list"></div>
+  </section>
+
+  <section id="ledger" class="screen">
+    <div class="appbar"><button class="back" onclick="go('home')">‹</button><h2>Digital Ledger</h2><button class="mini" onclick="openTxn()">+</button></div>
+    <div class="filter-tabs"><button class="active">All</button><button>Credit</button><button>Debit</button></div>
+    <div id="ledgerList" class="list"></div>
+  </section>
+
+  <section id="ocr" class="screen">
+    <div class="appbar"><button class="back" onclick="go('home')">‹</button><h2>OCR Bill Scan</h2></div>
+    <div class="scanbox"><div class="paper"></div><b>Sample bill detected</b><p>Ahmed Traders • Cooking Oil • Rs 18,500</p></div>
+    <button onclick="scanBill()">Scan & Extract Data</button>
+    <div id="ocrOutput" class="result"></div>
+  </section>
+
+  <section id="insights" class="screen">
+    <div class="appbar"><button class="back" onclick="go('home')">‹</button><h2>AI Insights</h2></div>
+    <div class="insight-card accent"><small>Sales Trend</small><h3>Grocery sales increased 18% this week.</h3></div>
+    <div class="insight-card warn"><small>Risk Alert</small><h3>Ali General Store has late payment behavior.</h3></div>
+    <div class="insight-card"><small>Inventory Forecast</small><h3>Sugar stock may finish in 4 days.</h3></div>
+    <div class="insight-card"><small>Suggestion</small><h3>Send payment reminders before weekend.</h3></div>
+  </section>
+
+  <section id="customerPortal" class="screen">
+    <div class="appbar"><button class="back" onclick="go('login')">‹</button><h2>Customer Portal</h2></div>
+    <div class="summary-card customer"><div class="summary-top"><span>Ali General Store</span><span class="pill dark">Pending</span></div><h1>Rs 41,000</h1><div class="summary-footer"><span>Balance visible to customer</span></div></div>
+    <div class="entry"><div><b>Basmati Rice 25kg</b><p>Credit • Rs 41,000 • 06 Jun 2026</p></div><span class="badge credit">Credit</span></div>
+    <div class="entry"><div><b>Cash Payment</b><p>Debit • Rs 10,000 • 02 Jun 2026</p></div><span class="badge debit">Debit</span></div>
+  </section>
+
+  <nav class="bottom" id="bottomNav">
+    <button onclick="go('home')"><span>⌂</span><small>Home</small></button>
+    <button onclick="go('customers')"><span>◎</span><small>Customers</small></button>
+    <button onclick="go('ledger')"><span>▤</span><small>Ledger</small></button>
+    <button onclick="go('insights')"><span>✦</span><small>AI</small></button>
+  </nav>
+</div>
+
+<div class="modal" id="customerModal"><div class="sheet"><div class="sheet-handle"></div><h2>Add Customer</h2><label>Customer / shop name</label><input id="cName" value="Bilal Cash & Carry" placeholder="Customer/shop name"><label>WhatsApp number</label><input id="cPhone" value="0300-5555555" placeholder="WhatsApp number"><label>Opening balance</label><input id="cBalance" type="number" value="0" placeholder="Opening balance"><button onclick="addCustomer()">Save Customer</button><button class="outline" onclick="closeModals()">Cancel</button></div></div>
+<div class="modal" id="txnModal"><div class="sheet"><div class="sheet-handle"></div><h2>Add Khata Entry</h2><label>Customer</label><select id="tCustomer"></select><label>Entry details</label><input id="tDetails" value="Rice 25kg Bags" placeholder="Details"><label>Entry type</label><select id="tType"><option>Credit</option><option>Debit</option></select><label>Amount</label><input id="tAmount" type="number" value="12000"><button onclick="addTxn()">Save Entry</button><button class="outline" onclick="closeModals()">Cancel</button></div></div>
+<script src="mobile-script.js"></script>
+</body>
+</html>

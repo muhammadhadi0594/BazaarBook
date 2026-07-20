@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BazaarBook MVP Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">BB</div>
+        <div><h2>BazaarBook</h2><p>Digital Khata for Retailers</p></div>
+      </div>
+      <button class="nav active" data-screen="dashboard">Dashboard</button>
+      <button class="nav" data-screen="customers">Customers</button>
+      <button class="nav" data-screen="ledger">Digital Ledger</button>
+      <button class="nav" data-screen="ocr">OCR Bill Scan</button>
+      <button class="nav" data-screen="inventory">Inventory</button>
+      <button class="nav" data-screen="customerPortal">Customer Portal</button>
+      <button class="nav" data-screen="insights">AI Insights</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p>Proposal defense MVP demo for shopkeepers, wholesalers and SMEs.</p>
+        </div>
+        <div class="top-actions"><button class="secondary" onclick="openCustomerModal()">+ Add Customer</button><button class="primary" onclick="openAddModal()">+ Add Transaction</button></div>
+      </header>
+
+      <section id="dashboard" class="screen active">
+        <div class="cards">
+          <div class="card"><span>Total Receivable</span><h3 id="receivable">Rs 0</h3><p>Amount customers owe</p></div>
+          <div class="card"><span>Total Paid</span><h3 id="paid">Rs 0</h3><p>Cash collected</p></div>
+          <div class="card"><span>Active Customers</span><h3 id="activeCustomers">0</h3><p>Retail credit accounts</p></div>
+          <div class="card highlight"><span>AI Risk Alert</span><h3>3 Customers</h3><p>Need payment reminder</p></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h2>Recent Transactions</h2><div id="recentTransactions"></div></div>
+          <div class="panel"><h2>Today’s Smart Summary</h2><ul class="nice-list"><li>Highest sale product: Basmati Rice 25kg</li><li>Most delayed customer: Ali General Store</li><li>Suggested action: Send WhatsApp reminders today</li><li>Manual khata errors reduced by automated balance calculation</li></ul></div>
+        </div>
+      </section>
+
+      <section id="customers" class="screen">
+        <div class="panel"><div class="section-head"><div><h2>Customer Management</h2><p>Add, update and track customer balance/history.</p></div><button class="primary" onclick="openCustomerModal()">+ Add Customer</button></div><div id="customerCards" class="customer-grid"></div></div>
+      </section>
+
+      <section id="ledger" class="screen">
+        <div class="panel"><h2>Digital Ledger</h2><p>Credit/debit record with automatic balance calculation.</p><table><thead><tr><th>Date</th><th>Customer</th><th>Type</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody id="ledgerTable"></tbody></table></div>
+      </section>
+
+      <section id="ocr" class="screen">
+        <div class="panel ocr-box"><h2>OCR-Based Bill Scan Demo</h2><p>Upload/scan bill concept: this MVP simulates extracted fields from a shop invoice.</p><div class="bill-preview"><h3>Sample Bill Image</h3><p>Customer: Ahmed Traders</p><p>Product: Cooking Oil Carton</p><p>Amount: Rs 18,500</p><p>Date: 06 June 2026</p></div><button class="primary" onclick="simulateOCR()">Scan Bill & Extract Data</button><div id="ocrResult" class="ocr-result"></div></div>
+      </section>
+
+      <section id="inventory" class="screen">
+        <div class="panel"><h2>Inventory Tracking</h2><p>Stock levels and product performance for shop decisions.</p><div id="inventoryList" class="inventory-list"></div></div>
+      </section>
+
+      <section id="customerPortal" class="screen">
+        <div class="panel"><h2>Customer Portal</h2><p>Customers can login and view their balance, transaction history, and payment status.</p><div class="portal-card"><h3>Ali General Store</h3><p>Current Balance: <b class="danger">Rs 41,000</b></p><p>Last Payment: Rs 10,000 on 02 Jun 2026</p><p>Status: Payment pending</p><button class="whatsapp" onclick="sendReminder('Ali General Store')">Send WhatsApp Reminder</button></div></div>
+      </section>
+
+      <section id="insights" class="screen">
+        <div class="panel"><h2>AI-Based Smart Insights</h2><p>Prototype of AI suggestions based on sales trend and customer behavior.</p><div class="insight-list"><div><b>Sales Trend:</b> Grocery products increased 18% this week.</div><div><b>Customer Behavior:</b> 3 customers pay late repeatedly.</div><div><b>Inventory Prediction:</b> Sugar stock may finish in 4 days.</div><div><b>Suggestion:</b> Offer early-payment discount to delayed customers.</div></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="addModal">
+    <div class="modal-content"><button class="close" onclick="closeAddModal()">×</button><h2>Add Transaction</h2><label>Customer</label><select id="mCustomer"></select><input id="mDetails" placeholder="Details" value="Rice 25kg Bags"><select id="mType"><option>Credit</option><option>Debit</option></select><input id="mAmount" type="number" value="12000"><button class="primary" onclick="addTransaction()">Save Transaction</button></div>
+  </div>
+
+  <div class="modal" id="customerModal">
+    <div class="modal-content"><button class="close" onclick="closeCustomerModal()">×</button><h2>Add New Customer</h2><input id="cName" placeholder="Customer / shop name" value="Bilal Cash & Carry"><input id="cPhone" placeholder="Phone / WhatsApp number" value="0300-5555555"><input id="cOpening" type="number" placeholder="Opening balance" value="0"><select id="cStatus"><option>Normal</option><option>Reminder Due</option><option>High Risk</option></select><button class="primary" onclick="addCustomer()">Save Customer</button></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
